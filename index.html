@@ -10,14 +10,6 @@
 </head>
 <body>
 
-<div class="app-mode-switch" id="appModeSwitch">
-  <button id="modeBtnLessons" class="app-mode-btn active">🎓 Lições</button>
-  <button id="modeBtnFree" class="app-mode-btn">🛠 Livre</button>
-</div>
-
-<div id="lessonsRoot" class="app-mode-panel"></div>
-
-<div id="freeRoot" class="app-mode-panel" style="display:none;">
 <div class="app">
   <header>
     <h1>Treinador de código morse</h1>
@@ -30,6 +22,7 @@
   <div class="categories" id="categories"></div>
 
   <div class="tabs">
+    <button id="tab-licoes"><span class="ic">🎓</span>Lições</button>
     <button id="tab-blocks"><span class="ic">▦</span>Blocos</button>
     <button id="tab-reverse"><span class="ic">⇄</span>Reverso</button>
     <button id="tab-listen"><span class="ic">♪</span>Ouvir</button>
@@ -52,12 +45,12 @@
     <button data-lvl="dificil">Difícil <span class="lock" id="lockDificil"></span></button>
   </div>
 
+  <div id="lessonsRoot" style="display:none;"></div>
   <div class="card" id="stage"></div>
 
   <div class="combo" id="combo"></div>
   <div class="feedback" id="feedback"></div>
   <div class="saved-tag" id="savedTag">Salvo</div>
-</div>
 </div>
 
 <div class="achv-toast" id="achvToast"></div>
