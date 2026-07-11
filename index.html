@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Treinador de Código Morse</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lessons.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+
+<div class="app-mode-switch" id="appModeSwitch">
+  <button id="modeBtnLessons" class="app-mode-btn active">🎓 Lições</button>
+  <button id="modeBtnFree" class="app-mode-btn">🛠 Livre</button>
+</div>
+
+<div id="lessonsRoot" class="app-mode-panel"></div>
+
+<div id="freeRoot" class="app-mode-panel" style="display:none;">
+<div class="app">
+  <header>
+    <h1>Treinador de código morse</h1>
+    <div class="streak" id="streak"></div>
+    <button id="darkToggle" aria-label="Alternar modo escuro">🌙</button>
+  </header>
+
+  <div class="daily" id="dailyRow"></div>
+  <div class="session-row" id="sessionRow"></div>
+  <div class="categories" id="categories"></div>
+
+  <div class="tabs">
+    <button id="tab-blocks"><span class="ic">▦</span>Blocos</button>
+    <button id="tab-reverse"><span class="ic">⇄</span>Reverso</button>
+    <button id="tab-listen"><span class="ic">♪</span>Ouvir</button>
+    <button id="tab-telegraph"><span class="ic">●</span>Telégrafo</button>
+    <button id="tab-letras"><span class="ic">A</span>Letras</button>
+    <button id="tab-confusao"><span class="ic">⇋</span>Confusão</button>
+    <button id="tab-koch"><span class="ic">K</span>Koch</button>
+  </div>
+  <div class="tabs tools">
+    <button id="tab-notes"><span class="ic">✎</span>Notas</button>
+    <button id="tab-ref"><span class="ic">☰</span>Tabela</button>
+    <button id="tab-tr"><span class="ic">⇌</span>Tradutor</button>
+    <button id="tab-achv"><span class="ic">🏆</span>Conquistas</button>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="levels" id="levels">
+    <button data-lvl="facil">Fácil</button>
+    <button data-lvl="medio">Médio <span class="lock" id="lockMedio"></span></button>
+    <button data-lvl="dificil">Difícil <span class="lock" id="lockDificil"></span></button>
+  </div>
+
+  <div class="card" id="stage"></div>
+
+  <div class="combo" id="combo"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="saved-tag" id="savedTag">Salvo</div>
+</div>
+</div>
+
+<div class="achv-toast" id="achvToast"></div>
+<input type="file" id="importFile" accept=".json" style="display:none;">
+
+<div id="tourRoot"></div>
+
+<script src="app.js"></script>
+<script src="lessons.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>

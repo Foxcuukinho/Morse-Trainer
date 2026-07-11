@@ -1,0 +1,18 @@
+.tour-backdrop{
+  position:fixed; inset:0; background:rgba(20,18,14,0.35); z-index:1000;
+  display:flex; align-items:center; justify-content:center; padding:20px;
+}
+body.dark .tour-backdrop{ background:rgba(0,0,0,0.55); }
+.tour-card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:0 12px 40px rgba(0,0,0,0.2); padding:28px 24px; max-width:340px; width:100%;
+  text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center;
+}
+.tour-emoji{font-size:40px;}
+.tour-card h3{margin:0; font-size:18px;}
+.tour-card p{margin:0; font-size:14px; color:var(--text-secondary); line-height:1.5;}
+.tour-dots{display:flex; gap:6px; justify-content:center;}
+.tour-dots .d{width:6px; height:6px; border-radius:50%; background:var(--border-strong);}
+.tour-dots .d.on{background:var(--accent); width:16px; border-radius:3px;}
+.tour-actions{display:flex; gap:8px; width:100%; justify-content:center; margin-top:4px;}
+.tour-actions button{flex:1;}
