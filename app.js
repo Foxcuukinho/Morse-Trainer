@@ -264,12 +264,26 @@ function progress(){
     `<div class="dot ${i===idx%6?'active':''}"></div>`).join('');
 }
 
-const ALL_TABS=["blocks","reverse","listen","telegraph","letras","confusao","koch","notes","ref","tr","achv"];
+const ALL_TABS=["licoes","blocks","reverse","listen","telegraph","letras","confusao","koch","notes","ref","tr","achv"];
 function setTab(m){
   mode=m;
   ALL_TABS.forEach(t=>{
     document.getElementById('tab-'+t).classList.toggle('active', t===m);
   });
+  const lessonsEl=document.getElementById('lessonsRoot');
+  const stageEl=document.getElementById('stage');
+  if(m==="licoes"){
+    lessonsEl.style.display="block";
+    stageEl.style.display="none";
+    document.getElementById('progress').innerHTML="";
+    document.getElementById('levels').style.display="none";
+    document.getElementById('categories').style.display="none";
+    clearFb();
+    if(typeof renderLessonsApp==="function") renderLessonsApp();
+    return;
+  }
+  lessonsEl.style.display="none";
+  stageEl.style.display="flex";
   if(LEVELED_MODES.includes(m)){ next(true); }
   else { chosen=[]; typed=""; taps=[]; clearFb(); progress(); render(); }
 }
@@ -843,22 +857,3 @@ renderDaily();
 renderSessionRow();
 renderCategories();
 setTab('blocks');
-
-/* ---------- APP MODE SWITCH (Lições / Livre) ---------- */
-function showFreePanel(){
-  document.getElementById('lessonsRoot').style.display='none';
-  document.getElementById('freeRoot').style.display='block';
-  document.getElementById('modeBtnLessons').classList.remove('active');
-  document.getElementById('modeBtnFree').classList.add('active');
-}
-function showLessonsPanel(){
-  document.getElementById('freeRoot').style.display='none';
-  document.getElementById('lessonsRoot').style.display='block';
-  document.getElementById('modeBtnFree').classList.remove('active');
-  document.getElementById('modeBtnLessons').classList.add('active');
-  if(window.renderLessonsApp) window.renderLessonsApp();
-}
-document.getElementById('modeBtnLessons').onclick=showLessonsPanel;
-document.getElementById('modeBtnFree').onclick=showFreePanel;
-window.showFreePanel=showFreePanel;
-window.showLessonsPanel=showLessonsPanel;

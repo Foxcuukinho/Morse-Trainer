@@ -13,8 +13,8 @@ const TOUR_STEPS = [
   },
   {
     emoji: "🛠",
-    title: "Livre",
-    text: "Quando já souber o básico, use o modo Livre: escolha entre Blocos, Ouvir, Telégrafo, Tabela, Tradutor e mais, na hora que quiser."
+    title: "Prática livre",
+    text: "As outras abas (Blocos, Ouvir, Telégrafo, Tabela, Tradutor...) ficam ali do lado de Lições — use quando já souber o básico e quiser treinar do seu jeito."
   },
   {
     emoji: "🚀",
@@ -56,7 +56,7 @@ window.skipTour = function(){
 };
 window.finishTour = function(){
   closeTour();
-  if(typeof showLessonsPanel === "function") showLessonsPanel();
+  if(typeof setTab === "function") setTab('licoes');
   if(typeof startLesson === "function"){
     const num = (typeof lessonsState !== "undefined") ? lessonsState.unlockedLesson : 1;
     startLesson(Math.max(0, num-1));
